@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Học Liệu Số Tiếng Anh 1–5 | Global Success</title>
+  <style>
+    :root {
+      --primary: #0ca678;
+      --primary-dark: #087f5b;
+      --accent: #ff758f;
+      --text-main: #2b2d42;
+      --text-muted: #5c677d;
+      --shadow: 0 12px 28px rgba(43, 45, 66, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'Quicksand', 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e6fcf5 0%, #fff9db 48%, #f3f0ff 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 16px 22px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #96f2d7;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clover-badge {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #b2f2bb, #087f5b);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 5px 12px rgba(8, 127, 91, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-config {
+      background: #ffffff;
+      border: 2px solid #96f2d7;
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-config:hover {
+      background: #e6fcf5;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1140px;
+      margin: 24px auto 20px;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(230,252,245,0.95) 100%);
+      border: 3px solid #ffffff;
+      border-radius: 28px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-content {
+      flex: 1 1 540px;
+    }
+
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff3b0;
+      border: 2px solid #ffd166;
+      color: #8d5b00;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h2 {
+      font-size: 1.7rem;
+      color: #1b4332;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 650px;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .feature-tag {
+      background: #ffffff;
+      border: 1px solid #d3f9d8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2b8a3e;
+    }
+
+    .hero-mascot {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #fff0f6, #ffdeeb);
+      border: 3px solid #ffffff;
+      border-radius: 24px;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(255, 117, 143, 0.15);
+    }
+
+    .hero-mascot .big-icon {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-mascot span {
+      display: block;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #a61e4d;
+    }
+
+    /* Filter Bar */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grade-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #d0bfff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .grade-pill:hover {
+      background: #f3f0ff;
+    }
+
+    .grade-pill.active {
+      background: #7048e8;
+      border-color: #7048e8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(112, 72, 232, 0.28);
+    }
+
+    .search-box {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 2px solid #96f2d7;
+      background: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    /* Grades Grid */
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .grade-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border-top: 9px solid var(--card-color, #0ca678);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .grade-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(43, 45, 66, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .grade-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grade-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--card-soft, #e6fcf5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .grade-title h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .grade-title span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stat-chip {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .topics-preview {
+      background: var(--card-soft, #f8f9fa);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .topics-preview b {
+      color: var(--card-color, #087f5b);
+    }
+
+    .term-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-open {
+      text-decoration: none;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-open.primary {
+      background: var(--card-color, #0ca678);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-open.primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-open.secondary {
+      background: #f1f3f5;
+      color: var(--text-main);
+      border: 2px solid #dee2e6;
+    }
+
+    .btn-open.secondary:hover {
+      background: #e9ecef;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1140px;
+      margin: 34px auto 0;
+      padding: 18px 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 67, 50, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-box.passcode-box {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e9ecef;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .passcode-input-wrap {
+      margin: 14px 0 10px;
+    }
+
+    .passcode-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid #96f2d7;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .passcode-input:focus {
+      border-color: var(--primary);
+    }
+
+    .passcode-error {
+      color: #c92a2a;
+      background: #ffe3e3;
+      border: 1px solid #ffa8a8;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .link-group {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .link-group h4 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .link-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .link-row label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .link-row input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #ced4da;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: #e9ecef;
+      color: var(--text-main);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #087f5b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero-content h2 {
+        font-size: 1.35rem;
+      }
+      .term-buttons {
+        grid-template-columns: 1fr;
+      }
+      .link-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="clover-badge">🍀</div>
+        <div class="brand-text">
+          <h1>Cổng Học Liệu Số Tiếng Anh 1–5</h1>
+          <p>Trường Tiểu học Vĩnh Thạnh Trung 2 • Tổ Tiếng Anh – Tin học</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-config" onclick="openPasscodeModal()">🔒 Cài đặt liên kết tệp / URL</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-content">
+        <div class="school-pill">📚 Chương trình GDPT 2018 • Global Success (Lớp 1 – Lớp 5)</div>
+        <h2>Kho Ôn Tập Từ Vựng, Mẫu Câu & Trò Chơi Tương Tác</h2>
+        <p>
+          Chọn đúng khối lớp và học kỳ bên dưới để mở trang ôn tập trực tuyến. Học sinh có thể lật thẻ học từ vựng, nghe phát âm chuẩn, luyện mẫu câu hội thoại, làm trắc nghiệm và ghép câu ngay trên máy tính hoặc điện thoại.
+        </p>
+        <div class="hero-features">
+          <span class="feature-tag">🗂️ Flashcard lật thẻ + tải ảnh</span>
+          <span class="feature-tag">🔊 Đọc phát âm tự động</span>
+          <span class="feature-tag">💬 Mẫu câu & hội thoại</span>
+          <span class="feature-tag">🎯 Trắc nghiệm & Ghép câu</span>
+        </div>
+      </div>
+      <div class="hero-mascot">
+        <div class="big-icon">🧸📖</div>
+        <span>Học vui mỗi ngày!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="toolbar">
+      <div class="grade-pills" id="grade-filter-pills">
+        <button class="grade-pill active" onclick="filterGrade('all', this)">Tất cả khối (1–5)</button>
+        <button class="grade-pill" onclick="filterGrade(1, this)">Lớp 1</button>
+        <button class="grade-pill" onclick="filterGrade(2, this)">Lớp 2</button>
+        <button class="grade-pill" onclick="filterGrade(3, this)">Lớp 3</button>
+        <button class="grade-pill" onclick="filterGrade(4, this)">Lớp 4</button>
+        <button class="grade-pill" onclick="filterGrade(5, this)">Lớp 5</button>
+      </div>
+      <input type="text" id="topic-search" class="search-box" placeholder="🔍 Tìm chủ đề bài học (vd: birthday, school, hobbies...)" oninput="renderGrades()" />
+    </div>
+
+    <div class="grades-grid" id="grades-grid"></div>
+  </main>
+
+  <footer>
+    🍀 Kho học liệu số dùng chung — Tổ Tiếng Anh – Tin học • Trường Tiểu học Vĩnh Thạnh Trung 2 (Châu Phú, An Giang)
+  </footer>
+
+  <!-- PASSCODE MODAL -->
+  <div class="modal-backdrop" id="passcode-modal">
+    <div class="modal-box passcode-box">
+      <div class="modal-header">
+        <h3>🔒 Nhập passcode quản trị</h3>
+        <button class="close-modal" onclick="closePasscodeModal()">✕</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+        Vui lòng nhập đúng passcode để mở phần <b>Cài đặt liên kết tệp / URL</b>.
+      </p>
+      <form onsubmit="verifyPasscode(event)">
+        <div class="passcode-input-wrap">
+          <input
+            type="password"
+            id="passcode-input"
+            class="passcode-input"
+            placeholder="Nhập passcode..."
+            autocomplete="off"
+            required
+          />
+          <div class="passcode-error" id="passcode-error">❌ Passcode không đúng. Vui lòng thử lại!</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-reset" onclick="closePasscodeModal()">Hủy</button>
+          <button type="submit" class="btn-save">🔓 Xác nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL FOR CUSTOMIZING FILE PATHS / GITHUB / NETLIFY LINKS -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚙️ Cấu hình đường dẫn trang ôn tập từng khối lớp</h3>
+        <button class="close-modal" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+        Cô có thể nhập tên tệp HTML đặt cùng thư mục (ví dụ: <code>tieng-anh-1-u1-8.html</code>) hoặc dán đường dẫn web (GitHub Pages / Netlify) để cổng học liệu tự động lưu vào trình duyệt.
+      </p>
+      <div id="settings-form-container"></div>
+      <div class="modal-actions">
+        <button class="btn-reset" onclick="resetLinksToDefault()">↺ Khôi phục mặc định</button>
+        <button class="btn-save" onclick="saveCustomLinks()">💾 Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast-msg">Đã lưu cấu hình liên kết!</div>
+
+  <script>
+    const STORAGE_KEY_PORTAL_LINKS = "vtt2_english_portal_links_v1";
+    const REQUIRED_PASSCODE = "clover@";
+
+    const defaultGradesData = [
+      {
+        grade: 1,
+        name: "Tiếng Anh 1",
+        subtitle: "Global Success • Làm quen Phonics & Từ vựng",
+        icon: "🐥",
+        color: "#0ca678",
+        soft: "#e6fcf5",
+        stats: ["16 Units", "Phonics A–Z", "Thẻ từ & Ghép câu"],
+        topicsHK1: "Unit 1–8: School playground (Bb), Dining room (Cc), Street market (Aa), Bedroom (Dd), Fish & chip shop (Ii), Classroom (Ee), Garden (Gg), Park (Hh).",
+        topicsHK2: "Unit 9–16: In the shop (Oo), At the zoo (Mm), At the bus stop (Uu), At the lake (Ll), In the school canteen (Nn), In the toy shop (Tt), At the football match (Ff), At home (Ww).",
+        linkHK1Label: "Mở Unit 1 – 8 (HK1)",
+        linkHK1Default: "tieng-anh-1-u1-8.html",
+        linkHK2Label: "Mở Unit 9 – 16 (HK2)",
+        linkHK2Default: "tieng-anh-1-u9-16.html"
+      },
+      {
+        grade: 2,
+        name: "Tiếng Anh 2",
+        subtitle: "Global Success • Mở rộng Phonics & Mẫu câu ngắn",
+        icon: "🐰",
+        color: "#7048e8",
+        soft: "#f3f0ff",
+        stats: ["16 Units", "Phonics p, k, s, r, q, x, j, v...", "3 câu hỏi/Unit"],
+        topicsHK1: "Unit 1–8: Birthday party (p), Backyard (k), Seaside (s), Countryside (r), Classroom (q), Farm (x), Kitchen (j), Village (v).",
+        topicsHK2: "Unit 9–16: In the grocery store (y), At the zoo (z), In the playground (ir), At the café (ar), In the maths class (er), At home (or), In the clothes shop (sh), At the campsite (ch).",
+        linkHK1Label: "Mở Unit 1 – 8 (HK1)",
+        linkHK1Default: "tieng-anh-2-u1-8.html",
+        linkHK2Label: "Mở Unit 9 – 16 (HK2)",
+        linkHK2Default: "tieng-anh-2-u9-16.html"
+      },
+      {
+        grade: 3,
+        name: "Tiếng Anh 3",
+        subtitle: "Global Success • Giao tiếp cơ bản & Từ vựng chủ điểm",
+        icon: "🦊",
+        color: "#e8590c",
+        soft: "#fff4e6",
+        stats: ["20 Units", "Nghe – Nói – Đọc – Viết", "Trắc nghiệm & Ghép câu"],
+        topicsHK1: "Unit 1–10: Hello, Our names, Our friends, Our bodies, My hobbies, Our school, Classroom instructions, My school things, Colours, Break time activities.",
+        topicsHK2: "Unit 11–20: My family, Jobs, My house, My bedroom, At the dining table, My pets, Our toys, Playing and doing, Outdoor activities, At the zoo.",
+        linkHK1Label: "Mở Unit 1 – 10 (HK1)",
+        linkHK1Default: "tieng-anh-3-u1-10.html",
+        linkHK2Label: "Mở Unit 11 – 20 (HK2)",
+        linkHK2Default: "tieng-anh-3-u11-20.html"
+      },
+      {
+        grade: 4,
+        name: "Tiếng Anh 4",
+        subtitle: "Global Success • Phát triển hội thoại & Ngữ pháp",
+        icon: "🐼",
+        color: "#1971c2",
+        soft: "#e7f5ff",
+        stats: ["20 Units", "Mẫu câu mở rộng", "Luyện tập tương tác"],
+        topicsHK1: "Unit 1–10: My friends, Time and daily routines, My week, My birthday party, Things we can do, Our school facilities, My timetables, My favourite subjects, Our sports day, Our summer holidays.",
+        topicsHK2: "Unit 11–20: My home, Jobs, Appearance, Daily activities, My family's weekends, Weather, In the city, At the shopping centre, The animal world, At summer camp.",
+        linkHK1Label: "Mở Unit 1 – 10 (HK1)",
+        linkHK1Default: "tieng-anh-4-u1-10.html",
+        linkHK2Label: "Mở Unit 11 – 20 (HK2)",
+        linkHK2Default: "tieng-anh-4-u11-20.html"
+      },
+      {
+        grade: 5,
+        name: "Tiếng Anh 5",
+        subtitle: "Global Success • Giao tiếp tự nhiên & Tự tin thuyết trình",
+        icon: "🦁",
+        color: "#d6336c",
+        soft: "#fff0f6",
+        stats: ["20 Units", "Từ điển & Ôn tập", "Chuẩn bị lên THCS"],
+        topicsHK1: "Unit 1–10: All about me, Our homes, My foreign friends, Our free-time activities, My future job, Our school rooms, Our favourite school activities, In our classroom, Our outdoor activities, Our school trip.",
+        topicsHK2: "Unit 11–20: Family time, Our Tet Holiday, Our special days, Staying healthy, Our health, Seasons and the weather, Stories for children, Means of transport, Places of interest, Our summer holidays.",
+        linkHK1Label: "Mở Unit 1 – 10 (HK1)",
+        linkHK1Default: "tieng-anh-5-u1-10.html",
+        linkHK2Label: "Mở Unit 11 – 20 (HK2)",
+        linkHK2Default: "tieng-anh-5-u11-20.html"
+      }
+    ];
+
+    let savedLinks = {};
+    let currentGradeFilter = "all";
+
+    function loadSavedLinks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PORTAL_LINKS);
+        savedLinks = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        savedLinks = {};
+      }
+    }
+
+    function getLink(grade, term) {
+      const key = `g${grade}_${term}`;
+      if (savedLinks[key] && savedLinks[key].trim() !== "") {
+        return savedLinks[key].trim();
+      }
+      const item = defaultGradesData.find(g => g.grade === grade);
+      return term === "hk1" ? item.linkHK1Default : item.linkHK2Default;
+    }
+
+    function filterGrade(grade, btn) {
+      currentGradeFilter = grade;
+      document.querySelectorAll(".grade-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderGrades();
+    }
+
+    function renderGrades() {
+      const grid = document.getElementById("grades-grid");
+      const keyword = document.getElementById("topic-search").value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      let list = currentGradeFilter === "all"
+        ? defaultGradesData
+        : defaultGradesData.filter(g => g.grade === currentGradeFilter);
+
+      if (keyword) {
+        list = list.filter(g =>
+          g.name.toLowerCase().includes(keyword) ||
+          g.topicsHK1.toLowerCase().includes(keyword) ||
+          g.topicsHK2.toLowerCase().includes(keyword)
+        );
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 36px; font-weight:700; color: var(--text-muted);">Không tìm thấy chủ đề phù hợp với từ khóa "${keyword}".</p>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const urlHK1 = getLink(item.grade, "hk1");
+        const urlHK2 = getLink(item.grade, "hk2");
+
+        const statsHTML = item.stats.map(s => `<span class="stat-chip">${s}</span>`).join("");
+
+        const card = document.createElement("article");
+        card.className = "grade-card";
+        card.style.setProperty("--card-color", item.color);
+        card.style.setProperty("--card-soft", item.soft);
+
+        card.innerHTML = `
+          <div>
+            <div class="card-header">
+              <div class="grade-badge-wrap">
+                <div class="grade-icon">${item.icon}</div>
+                <div class="grade-title">
+                  <h3>${item.name}</h3>
+                  <span>${item.subtitle}</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats-row">${statsHTML}</div>
+            <div class="topics-preview">
+              <p style="margin-bottom: 6px;"><b>Học kỳ I:</b> ${item.topicsHK1}</p>
+              <p><b>Học kỳ II:</b> ${item.topicsHK2}</p>
+            </div>
+          </div>
+          <div class="term-buttons">
+            <a class="btn-open primary" href="${urlHK1}" target="_blank" rel="noopener">
+              🚀 ${item.linkHK1Label}
+            </a>
+            <a class="btn-open secondary" href="${urlHK2}" target="_blank" rel="noopener">
+              📘 ${item.linkHK2Label}
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- PASSCODE GATE ---
+    function openPasscodeModal() {
+      const input = document.getElementById("passcode-input");
+      const errorEl = document.getElementById("passcode-error");
+      input.value = "";
+      errorEl.style.display = "none";
+      document.getElementById("passcode-modal").classList.add("open");
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePasscodeModal() {
+      document.getElementById("passcode-modal").classList.remove("open");
+      document.getElementById("passcode-input").value = "";
+      document.getElementById("passcode-error").style.display = "none";
+    }
+
+    function verifyPasscode(event) {
+      event.preventDefault();
+      const input = document.getElementById("passcode-input");
+      const errorEl = document.getElementById("passcode-error");
+      if (input.value === REQUIRED_PASSCODE) {
+        closePasscodeModal();
+        openSettingsModal();
+      } else {
+        errorEl.style.display = "block";
+        input.select();
+      }
+    }
+
+    // --- SETTINGS MODAL ---
+    function openSettingsModal() {
+      const container = document.getElementById("settings-form-container");
+      container.innerHTML = "";
+
+      defaultGradesData.forEach(item => {
+        const group = document.createElement("div");
+        group.className = "link-group";
+        group.innerHTML = `
+          <h4>${item.icon} ${item.name}</h4>
+          <div class="link-row">
+            <label for="input-g${item.grade}-hk1">Link Học kỳ I:</label>
+            <input type="text" id="input-g${item.grade}-hk1" value="${getLink(item.grade, "hk1")}" placeholder="Ví dụ: tieng-anh-${item.grade}-hk1.html hoặc https://..." />
+          </div>
+          <div class="link-row" style="margin-bottom:0;">
+            <label for="input-g${item.grade}-hk2">Link Học kỳ II:</label>
+            <input type="text" id="input-g${item.grade}-hk2" value="${getLink(item.grade, "hk2")}" placeholder="Ví dụ: tieng-anh-${item.grade}-hk2.html hoặc https://..." />
+          </div>
+        `;
+        container.appendChild(group);
+      });
+
+      document.getElementById("settings-modal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settings-modal").classList.remove("open");
+    }
+
+    function saveCustomLinks() {
+      defaultGradesData.forEach(item => {
+        const v1 = document.getElementById(`input-g${item.grade}-hk1`).value.trim();
+        const v2 = document.getElementById(`input-g${item.grade}-hk2`).value.trim();
+        savedLinks[`g${item.grade}_hk1`] = v1 || item.linkHK1Default;
+        savedLinks[`g${item.grade}_hk2`] = v2 || item.linkHK2Default;
+      });
+      localStorage.setItem(STORAGE_KEY_PORTAL_LINKS, JSON.stringify(savedLinks));
+      renderGrades();
+      closeSettingsModal();
+      showToast("✅ Đã lưu cấu hình liên kết!");
+    }
+
+    function resetLinksToDefault() {
+      if (!confirm("Khôi phục toàn bộ đường dẫn về tên tệp HTML mặc định?")) return;
+      savedLinks = {};
+      localStorage.removeItem(STORAGE_KEY_PORTAL_LINKS);
+      openSettingsModal();
+      renderGrades();
+      showToast("↺ Đã khôi phục đường dẫn mặc định.");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("passcode-modal").addEventListener("click", (e) => {
+      if (e.target.id === "passcode-modal") closePasscodeModal();
+    });
+
+    document.getElementById("settings-modal").addEventListener("click", (e) => {
+      if (e.target.id === "settings-modal") closeSettingsModal();
+    });
+
+    // --- INIT ---
+    loadSavedLinks();
+    renderGrades();
+  </script>
+</body>
+</html>
